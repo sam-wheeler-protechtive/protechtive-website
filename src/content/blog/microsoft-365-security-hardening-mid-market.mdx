@@ -1,0 +1,61 @@
+---
+title: "Microsoft 365 Security Hardening: The Configurations Mid-Market Companies Miss"
+date: "2026-11-30"
+excerpt: "Microsoft 365 ships with permissive defaults that leave mid-market businesses exposed. Here's what to tighten before your next incident."
+tags: ["Microsoft 365", "Identity Security", "Email Security", "Security Hardening", "M365"]
+author: "Sam Wheeler"
+---
+
+Most mid-market companies running Microsoft 365 believe they're reasonably secure because they're paying for E3 or E5 licenses and have MFA turned on for most users. That's a starting point, not a security program. Microsoft ships M365 with defaults optimized for ease of onboarding, not security — and the gap between defaults and a hardened configuration is where breaches happen.
+
+Here's what actually matters.
+
+## MFA Is Not Enough on Its Own
+
+Yes, you need MFA. But which MFA matters. SMS-based MFA is vulnerable to SIM swapping and real-time phishing kits that intercept OTP codes mid-login. If your organization is still using SMS OTP as its primary second factor, you're not as protected as you think.
+
+The target state: Microsoft Authenticator with number matching enabled (which blocks MFA fatigue attacks), phishing-resistant authentication via FIDO2 security keys or Windows Hello for Business for privileged accounts, and an MFA registration policy that prevents attackers from enrolling their own authentication methods during account takeover.
+
+That last piece — the MFA registration policy — is one of the most overlooked controls in M365. Without it, an attacker who compromises credentials during a temporary window without MFA can register their own device and lock the legitimate user out.
+
+## Conditional Access: The Configuration That Makes MFA Meaningful
+
+Standalone MFA is easier to bypass than Conditional Access policies that enforce MFA contextually. Conditional Access lets you require MFA from untrusted networks, block legacy authentication protocols (which don't support MFA at all), require compliant devices for access to sensitive data, and block access from high-risk sign-in locations.
+
+The critical one to get right: **block legacy authentication.** Protocols like IMAP, POP3, and basic SMTP auth bypass Conditional Access entirely. A significant percentage of credential stuffing attacks target legacy auth endpoints precisely because they sidestep MFA. Until you block legacy auth, your MFA deployment has holes.
+
+## Email Security Beyond Spam Filtering
+
+Exchange Online Protection is included in every M365 license and handles basic spam and malware filtering. That's not sufficient for a threat environment that includes sophisticated phishing, business email compromise, and malicious document delivery.
+
+What you actually need configured:
+
+**Anti-phishing policies with impersonation protection.** Configure protection for your executive names and domain — this catches attackers who register look-alike domains or spoof display names.
+
+**Safe Links and Safe Attachments.** Available in Defender for Office 365 (Plan 1 at minimum), these detonate malicious attachments in a sandbox and rewrite URLs to check them at click time. Many organizations pay for Defender but leave Safe Links in audit mode or leave gaps in which users are covered.
+
+**DMARC enforcement.** Not configuring DMARC on your domain means other organizations will accept spoofed email that appears to come from you — affecting your brand reputation and enabling supplier fraud attacks against your customers. Set DMARC to enforcement (`p=reject` or `p=quarantine`) once you've verified your SPF and DKIM are correct.
+
+## Privileged Access and Admin Account Hygiene
+
+Admin accounts in M365 are the highest-value targets for attackers. The defaults here are especially dangerous: global admin roles are routinely over-assigned, admins use their admin accounts for daily email, and there are no emergency access controls in place.
+
+The fundamentals: separate admin accounts from daily-use accounts (admins should log into a dedicated account for administrative tasks, not use their regular mailbox), enforce phishing-resistant MFA on all admin accounts without exception, scope admin roles using least privilege (not everything needs Global Admin), and implement Privileged Identity Management (PIM) if you have E5 — which provides just-in-time elevation with approval workflows for privileged roles.
+
+Also check your external sharing settings. The default M365 configuration allows external sharing from SharePoint and Teams to any external email address. For most mid-market organizations, that's far more permissive than the business requires.
+
+## Audit Logging and Monitoring
+
+Unified audit logging in M365 gives you visibility into email access, file operations, admin changes, and login events. It is not enabled by default on all license types, and it needs to be configured to retain logs long enough to be useful for incident investigation (90 days is a minimum; 180 is better).
+
+If you have a SIEM, connect M365 audit logs and Entra ID sign-in logs. If you don't, at minimum use Defender for Cloud Apps or the M365 Defender portal to monitor for anomalous sign-in patterns, mass email forwarding rules, and large data exports — the signals that show up in most M365 account takeover incidents.
+
+## Microsoft Secure Score Is a Starting Point, Not a Destination
+
+Microsoft's Secure Score gives you a numeric rating based on your configuration. It's a useful inventory of available controls, but the recommendations are weighted to maximize the score, not to prioritize the controls with the highest security value. A well-hardened M365 tenant might score 60% while a misconfigured one scores 70% because it has unnecessary features enabled that earn points.
+
+Use Secure Score as a checklist, not a grade. Focus first on the identity, email, and admin controls described above — those are where the actual risk lives.
+
+---
+
+If your M365 environment hasn't been through a configuration review, the gaps above are likely present. A one-time audit often surfaces forwarding rules set by previous employees, overprivileged service accounts, and legacy auth that security teams didn't know was still active. [Schedule a consultation with ProTechtive](/contact) to get your M365 environment assessed and hardened.
