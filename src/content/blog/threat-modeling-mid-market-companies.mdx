@@ -1,0 +1,82 @@
+---
+title: "Threat Modeling for Mid-Market Companies: A Practical Starting Point"
+date: "2026-12-07"
+excerpt: "Threat modeling doesn't require a dedicated security team or expensive consultants. Here's how mid-market companies can start doing it today."
+tags: ["Threat Modeling", "Security Risk Assessment", "Security Architecture", "STRIDE"]
+author: "Sam Wheeler"
+---
+
+Most security work is reactive — fix the vulnerability the scanner found, respond to the incident that happened, close the control gap the auditor flagged. Threat modeling is the opposite. It's the practice of systematically asking "what could go wrong?" before attackers do, and building defenses based on that analysis rather than waiting for evidence of failure.
+
+It sounds like something only large enterprises with dedicated security architects can afford to do. It isn't.
+
+## What Threat Modeling Actually Is
+
+A threat model is a structured analysis of:
+
+- What you're protecting (your assets and system components)
+- Who might attack it and why (threat actors and their motivations)
+- How they might do it (attack paths and techniques)
+- What controls exist or should exist to prevent or detect those attacks
+
+The most common structured methodology is STRIDE, developed at Microsoft. The acronym covers the categories of attack to consider: Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege.
+
+You don't need to run a formal STRIDE analysis to do useful threat modeling. The core question is simpler: if an attacker were targeting this system or process, what are the realistic ways they could succeed?
+
+## Why Most Mid-Market Companies Skip It
+
+Threat modeling gets avoided for predictable reasons. It feels theoretical compared to concrete operational security work. The team is already managing vulnerability findings, vendor questionnaires, and compliance requirements. The output — a document describing hypothetical attacks — doesn't feel as tangible as a closed pen test finding or a completed SOC 2 control.
+
+These are understandable friction points. They're also a reason why many organizations discover their most significant security gaps through incidents rather than analysis.
+
+Threat modeling doesn't need to be comprehensive to be valuable. A focused 90-minute session on your highest-risk system will surface assumptions that haven't been tested and gaps that aren't visible from vulnerability scans or compliance checklists alone.
+
+## A Practical Session Format
+
+**Pick one system or business process.** Don't try to model the entire environment. Pick the system that keeps you up at night — customer data storage, payment processing, your cloud environment's administrative access, the API that handles authentication. One well-analyzed system is worth more than a superficial pass over everything.
+
+**Draw the data flow.** Map how data moves through the system: what comes in, what gets processed, what gets stored, what goes out, and where it integrates with other systems. This diagram becomes the foundation for identifying where attacks could occur. It also forces clarity — the act of drawing it surfaces assumptions that haven't been documented anywhere.
+
+**Work through STRIDE at each component.** For each system component in your diagram, work through these questions:
+- Can an attacker impersonate a legitimate user or service? (Spoofing)
+- Can an attacker modify data in transit or at rest? (Tampering)
+- Can an attacker deny having taken an action, or can the system fail to log it? (Repudiation)
+- Can an attacker read data they shouldn't have access to? (Information Disclosure)
+- Can an attacker prevent legitimate users from accessing the system? (Denial of Service)
+- Can an attacker gain privileges beyond what they should have? (Elevation of Privilege)
+
+Not every threat is realistic for every system. Skipping implausible threats is fine — the goal is deliberate consideration, not exhaustive documentation.
+
+**Bring in the people who built and operate it.** Security staff alone miss context that developers and system owners have. The engineer who built the API knows about the edge case that wasn't designed for. The operations team knows which credentials get shared informally. The best threat modeling sessions are collaborative. Plan for two to four people maximum — larger groups slow down the conversation without adding proportional value.
+
+## Rating and Prioritizing What You Find
+
+For each identified threat, assess rough likelihood and impact. Likelihood: is this a realistic attack given your environment and threat actors? Is there a known technique or active exploit? Impact: what's the consequence if this succeeds — data exposure, service disruption, regulatory violation, financial loss?
+
+High-likelihood, high-impact findings get addressed first. Everything else gets documented and triaged. The goal isn't to eliminate every theoretical threat; it's to close the gaps that matter most.
+
+## Connecting Findings to Action
+
+A threat model that doesn't drive changes is a documentation exercise. Each identified threat should map to one of three outcomes:
+
+- **Adequate control exists** — documented and confirmed, no further action required
+- **Gap to close** — prioritized and tracked as a security work item
+- **Accepted residual risk** — leadership acknowledges the risk with full awareness and explicitly decides not to address it
+
+The gap findings become concrete work: logging improvements, authentication hardening, network segmentation, additional monitoring. This is how threat modeling connects to the broader security program rather than sitting as an isolated exercise.
+
+## Building It into Your Security Program
+
+You don't need a formal, continuous threat modeling practice immediately. Start with a single session on your most sensitive system. Document what you find. Close the priority gaps.
+
+Then build it in incrementally:
+
+- New systems or significant architecture changes trigger a threat model before launch
+- Annual reviews on critical systems catch assumptions that have drifted from reality
+- Findings feed into risk registers, penetration test scopes, and security roadmap priorities
+
+The objective is to make deliberate thinking about how your systems could be attacked a routine part of how security decisions get made — not a one-time event that happens after something goes wrong.
+
+Threat modeling is one of the highest-ROI security activities a mid-market company can do. It costs a few hours of focused attention from the right people, and it surfaces the gaps that scanners and compliance audits don't reach.
+
+Ready to build a risk-based security program that includes threat modeling and architecture review? [Schedule a free consultation with ProTechtive](/contact).
