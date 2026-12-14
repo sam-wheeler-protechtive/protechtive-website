@@ -1,0 +1,70 @@
+---
+title: "Building Your 2027 Cybersecurity Roadmap: Priorities for Mid-Market Leaders"
+date: "2026-12-14"
+excerpt: "What mid-market companies should prioritize in their 2027 cybersecurity roadmap — based on what 2026's threat landscape actually taught us."
+tags: ["Security Roadmap", "Security Program", "Planning", "2027", "Mid-Market", "Risk Management"]
+author: "Sam Wheeler"
+---
+
+December is roadmap season. And while the framework for building a security roadmap doesn't change much year to year — assess your risks, identify your gaps, prioritize by expected impact — the specific threats you're planning against do. What you deprioritize in 2027 because you handled it last year should be different from what you deprioritize this year.
+
+Here's how mid-market companies should be thinking about 2027 security investment.
+
+## What 2026 Actually Taught Us
+
+Before building the 2027 plan, close out 2026 with an honest accounting. A few themes showed up repeatedly in breach reports and incident data this year:
+
+**Identity attacks outpaced everything else.** Session token theft, MFA bypass via adversary-in-the-middle phishing, and OAuth application abuse drove more incidents than technical vulnerability exploitation. Attackers aren't breaking down the door; they're walking through the front with stolen credentials.
+
+**AI-assisted attacks scaled spear-phishing effectively.** The quality threshold for phishing campaigns dropped. Generalist attackers can now produce targeted, contextually accurate phishing content that your employees haven't been trained to recognize, because it doesn't look like the template phishing samples in their last awareness training.
+
+**Agentic AI created new attack surfaces.** Organizations that deployed AI agents — autonomous systems that can read internal data and take actions — did so without fully thinking through the security model. Prompt injection, over-privileged agents, and inadequate audit logging are real, present risks in production environments, not theoretical ones.
+
+If any of those three themes describe gaps you haven't closed, they belong at the top of your 2027 priorities.
+
+## 2027's Security Priorities
+
+### Harden Identity Beyond Basic MFA
+
+If you're still operating with TOTP-based MFA (authenticator app codes) for critical systems, 2027 is the year to move to phishing-resistant MFA across your administrative accounts. FIDO2/passkeys and hardware security keys aren't optional for high-privilege accounts anymore — not when the dominant attack vector is stealing those credentials.
+
+The specific work: audit which accounts still use SMS or TOTP MFA, implement phishing-resistant MFA for all administrative access, and configure Conditional Access or equivalent policies to block high-risk sign-in patterns. If you're on Microsoft 365, Entra ID has these capabilities built in. Use them.
+
+### Build an AI Governance Layer
+
+If your organization is using AI tools — ChatGPT, Copilot, internal agents, third-party AI products — you need a governance layer that doesn't currently exist in most mid-market companies.
+
+This isn't about blocking AI use; that ship has sailed. It's about defining: which data can be input into which AI tools, what AI agents are authorized to access and do, and how you audit AI-assisted actions in your environment.
+
+The organizations that land here well will have an AI security policy, an inventory of AI tools in production, and data classification guidance that tells employees what they can and can't input. The organizations that don't will have an AI-related incident before the year is out.
+
+### Operationalize Your Incident Response
+
+Most mid-market companies have an incident response plan. Far fewer have one that's been tested in the past 12 months, with clearly documented communication trees, pre-established relationships with external forensics and legal resources, and leadership that knows what decisions they'll be making during an active incident.
+
+A tabletop exercise in Q1 2027 — before you need to respond to a real incident — is one of the highest-ROI security investments available. It costs one day of staff time. It surfaces the gaps in your plan, decision-making, and coordination before those gaps become a liability. If you can only do one new thing in 2027, run a tabletop.
+
+### Assess Your AI Vendor Risk
+
+Your vendor risk program was probably built to evaluate vendors on network security, access controls, and compliance certifications. Add AI-specific criteria.
+
+Vendors are embedding AI into their products, including products you rely on for sensitive data. What data are they sending to AI models? Who trains on that data? What security controls govern their AI pipelines? These are contract and due diligence questions your vendor risk process needs to ask in 2027.
+
+### Begin Post-Quantum Cryptography Inventory
+
+This one's on a longer timeline, but the inventory work starts now. NIST has finalized post-quantum cryptography standards. The cryptographic migration will take years — which means organizations that start inventorying cryptographic dependencies in 2027 will be meaningfully ahead of those that wait until regulatory requirements force the issue.
+
+The 2027 action isn't migration. It's understanding where you're exposed: what systems use RSA and ECC encryption for sensitive data or long-lived credentials, and how difficult those will be to migrate.
+
+## Making the Roadmap Real
+
+A list of priorities without owners, timelines, and budget is a wish list. For each initiative:
+
+- Name who owns delivery
+- Define what "done" looks like — specifically, not aspirationally
+- Attach a budget number so it survives the planning process
+- Build in a Q2 review to assess whether priorities need to shift
+
+Security programs that improve consistently are ones where the roadmap is treated as a management commitment, not a planning document that gets filed.
+
+If you're building a 2027 security roadmap and need an experienced perspective on where your gaps are and how to prioritize, [schedule a free consultation with ProTechtive](/contact). We help mid-market companies build practical, right-sized security programs that keep pace with an evolving threat landscape.
